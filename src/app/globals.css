@@ -1,26 +1,180 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* VSCode Dark+ Theme Colors */
+  --editor-bg: #1e1e1e;
+  --sidebar-bg: #252526;
+  --activity-bar-bg: #333333;
+  --titlebar-bg: #3c3c3c;
+  --statusbar-bg: #007acc;
+  --panel-bg: #1e1e1e;
+  --panel-border: #414141;
+  
+  --text-primary: #cccccc;
+  --text-secondary: #858585;
+  --text-active: #ffffff;
+  --text-link: #3794ff;
+  
+  --accent-primary: #007acc;
+  --accent-secondary: #0e639c;
+  --accent-hover: #1177bb;
+  
+  --border-color: #414141;
+  --selection-bg: #264f78;
+  --hover-bg: #2a2d2e;
+  --active-bg: #37373d;
+  
+  --tab-active-bg: #1e1e1e;
+  --tab-inactive-bg: #2d2d2d;
+  --tab-border: #252526;
+  
+  --icon-active: #ffffff;
+  --icon-inactive: #858585;
+  
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb: #424242;
+  --scrollbar-thumb-hover: #4e4e4e;
+  
+  --terminal-bg: #1e1e1e;
+  --terminal-green: #4ec9b0;
+  --terminal-yellow: #dcdcaa;
+  --terminal-blue: #569cd6;
+  --terminal-pink: #c586c0;
+  --terminal-orange: #ce9178;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--editor-bg);
+  --color-foreground: var(--text-primary);
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+}
+
+*::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+*::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+*::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 0;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--editor-bg);
+  color: var(--text-primary);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Monaco Editor Overrides */
+.monaco-editor {
+  font-family: var(--font-mono) !important;
+}
+
+/* Custom selection */
+::selection {
+  background: var(--selection-bg);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from { 
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.animate-slideIn {
+  animation: slideIn 0.2s ease-out;
+}
+
+/* Resizable panels */
+.resizable-handle {
+  position: absolute;
+  z-index: 10;
+  transition: background-color 0.15s ease;
+}
+
+.resizable-handle:hover {
+  background-color: var(--accent-primary);
+}
+
+.resizable-handle-horizontal {
+  width: 4px;
+  height: 100%;
+  cursor: col-resize;
+  right: 0;
+  top: 0;
+}
+
+.resizable-handle-vertical {
+  height: 4px;
+  width: 100%;
+  cursor: row-resize;
+  top: 0;
+  left: 0;
+}
+
+/* File tree item styles */
+.tree-item {
+  transition: background-color 0.1s ease;
+}
+
+.tree-item:hover {
+  background-color: var(--hover-bg);
+}
+
+.tree-item.active {
+  background-color: var(--active-bg);
+}
+
+/* Tab styles */
+.editor-tab {
+  transition: background-color 0.1s ease;
+}
+
+.editor-tab:hover:not(.active) {
+  background-color: var(--hover-bg);
+}
+
+/* Terminal cursor blink */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.terminal-cursor {
+  animation: blink 1s step-end infinite;
 }
